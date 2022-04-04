@@ -1,5 +1,48 @@
- # Basic Docker Commands 
+ # Docker Commands 
 ###  Example downloading a docker image and running containers 
 
-* docker pull redis
-* docker run redis
+## Basic Docker Commands
+
+Pull a redis image from docker hub and run it
+
+* `docker pull redis`
+* `docker run redis`
+
+To see all your running images and container
+
+ * `docker image`
+ * `docker ps`
+
+To run a docker container from an image use
+
+ * `docker run redis:4.0`    ///The : is a version
+
+This command run the redis container in a detached mode and binding port 6000 on host to port 6379 inside the container
+
+ * `docker run -dp 6000:6379 redis`
+
+To run and stop the container in the background or detach mode
+
+* `docker run -d redis`
+* `docker stop <container id>`
+* `docker run redis 5dgfhytjjk`
+* `docker run redis don-cho`
+
+To see all containers including ones that are not running
+
+* `docker ps -a`
+
+##  Docker basic debug commands
+
+Use this command to see the logs of a docker container
+* `docker logs <container id>` of `docker logs <container name>`
+
+Example
+
+ * `docker log redis 5dgfhytjjk`
+ * `docker log redis don-cho`
+
+This command enters the container bash and we can use it to execute commands inside the container. The -it flag means interactive terminal
+
+* `docker exec -it <container_id> /bin/bash`
+ 
