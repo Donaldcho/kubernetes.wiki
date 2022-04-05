@@ -56,6 +56,37 @@ To create a new network use
 
 * `docker network create mongo-network`
 
+## start MongoDB
+* `docker run -d\`
 
+`-p 27017:27017 \`
+
+`-e MONGO_INITDB_ROOT_USERNAME=admin \`
+
+`-e MONGO_INITDB_ROOT_PASSWORD=password \`
+
+`--net mongo-network`
+
+`--name MongoDB \`
+
+`mongo`
+
+## start mongo-express and connect it to MongoDB
+
+* `docker run -d \`
+
+`-p 8080:8081 \`
+
+`-e ME_CONFIG_MONGODB_ADMINUSERNAME=admin \`
+
+`-e ME_CONFIG_MONGODB_ADMINPASSWORD=password \`
+
+`-e ME_CONFIG_MONGODB_SERVER=mongodb \`
+
+`--net mongo-network \`
+
+`--name mongo-express \`
+
+`mongo-express`
 
  
