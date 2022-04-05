@@ -45,4 +45,17 @@ Example
 This command enters the container bash and we can use it to execute commands inside the container. The -it flag means interactive terminal
 
 * `docker exec -it <container_id> /bin/bash`
+
+## Docker network commands
+Docker containers communicate with each other through docker networks.
+
+To see all networks in your system use
+* `docker network ls`
+
+To create a new network use 
+
+* `docker network create mongo-network`
+
+
+
  
